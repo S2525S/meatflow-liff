@@ -87,10 +87,12 @@
         if(executive){ form.elements.namedItem('action').value='openExecutiveFromLine'; form.elements.namedItem('view').value=view; }
         if(quantity) {
           const inventoryUrl = 'https://script.google.com/macros/s/AKfycbzkhqcAZYXmAy66Y6kN4VXEMbuMNgrgBrD1voxCFkaPnbZHnXktFFBubhD-L67MLDck/exec?page=cutarchives&managementQuantity=18482d0579df9a1477f33d787a9477a29ea1baba2585deaa';
-          status.textContent = '在庫管理の量目表PDFを開く準備ができました。';
+          status.textContent = '在庫管理の量目表PDFを開いています…';
           retry.textContent = '在庫管理の量目表PDFを開く';
           retry.hidden = false;
-          retry.onclick = () => { location.href = inventoryUrl; };
+          retry.onclick = () => { location.replace(inventoryUrl); };
+          // LINE内ブラウザで自動遷移が止まる場合に備え、ボタンを保険として残します。
+          window.setTimeout(() => { location.replace(inventoryUrl); }, 120);
           return;
         }
         {

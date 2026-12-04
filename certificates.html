@@ -86,7 +86,8 @@
         form.elements.namedItem('idToken').value = token;
         if(executive){ form.elements.namedItem('action').value='openExecutiveFromLine'; form.elements.namedItem('view').value=view; }
         if(quantity){
-          form.elements.namedItem('action').value='openCertificatesFromLine';
+          form.action='https://script.google.com/macros/s/AKfycbzkhqcAZYXmAy66Y6kN4VXEMbuMNgrgBrD1voxCFkaPnbZHnXktFFBubhD-L67MLDck/exec';
+          form.elements.namedItem('action').value='openQuantityFromLine';
           form.elements.namedItem('view').value='quantity';
         }
         form.target = '_self';
